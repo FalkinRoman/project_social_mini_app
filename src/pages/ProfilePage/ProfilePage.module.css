@@ -1,0 +1,493 @@
+/* ===== Page Layout ===== */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-primary);
+  /* На iPhone: safe-area (~54px) + 38px = 92px. В браузере: fallback 54px + 38px = 92px */
+  padding-top: calc(env(safe-area-inset-top, 54px) + 38px);
+  padding-bottom: calc(24px + var(--safe-area-bottom));
+  position: relative;
+}
+
+/* ===== Header (sticky, liquid glass buttons) ===== */
+.header {
+  position: sticky;
+  top: 8px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+/* fills/quaternary: #767680 26% + liquid glass */
+.backBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(118, 118, 128, 0.26);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: background 0.2s ease, transform 0.15s ease;
+  position: relative;
+}
+
+.backBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 30%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.04) 70%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.backBtn:active {
+  transform: scale(0.92);
+  background: rgba(118, 118, 128, 0.4);
+}
+
+.editBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 84px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(118, 118, 128, 0.26);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+  color: var(--text-primary);
+  transition: background 0.2s ease, transform 0.15s ease;
+  position: relative;
+}
+
+.editBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 30%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.04) 70%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.editBtn:active {
+  transform: scale(0.95);
+  background: rgba(118, 118, 128, 0.4);
+}
+
+/* ===== Avatar Section ===== */
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Поднимаем вверх: аватар на одной линии с кнопками */
+  margin-top: -44px;
+  padding: 0 16px 0;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 10px; /* 10px от аватара до имени */
+}
+
+.avatarRing {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  padding: 4px; /* градиент ровно 4px */
+  /* other/gradients/premium: розовый ~11ч, синий ~4-5ч */
+  background: linear-gradient(150deg, #F370FF 0%, #615BFF 50%, #008BFF 100%);
+}
+
+.statusBadge {
+  position: absolute;
+  /* ~5 часов: правый нижний, ближе к низу */
+  bottom: 2px;
+  right: 2px;
+  z-index: 2;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  /* 3px тёмный зазор → видимое фото = 90px */
+  border: 3px solid var(--bg-primary);
+}
+
+.username {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px; /* 4px до subtitle */
+}
+
+.username span {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 26px;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.23px;
+  color: var(--text-secondary);
+  margin-bottom: 18px; /* отступ до баннера */
+}
+
+/* ===== Content Area ===== */
+.content {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== Subscription Banner (88px height) ===== */
+.subscriptionCard {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  height: 88px;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+}
+
+.bannerImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--border-radius-lg);
+}
+
+.bannerOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.bannerTitle {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+  color: var(--text-primary);
+}
+
+.bannerDetailsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: -0.23px;
+  color: #EBEBF566;
+}
+
+.leadingIcon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===== Menu Items ===== */
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--border-radius-lg);
+  background: #1C1C1E;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.menuItem:hover {
+  background: #76768042;
+}
+
+.menuItem:active {
+  transform: scale(0.98);
+  background: #76768042;
+}
+
+.menuItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+}
+
+.menuIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.menuArrow {
+  width: 32px;
+  height: 32px;
+}
+
+/* ===== Support Card ===== */
+.supportCard {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  height: 88px;
+  width: 100%;
+  overflow: hidden;
+  padding: 14px;
+  background: #1C1C1E;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  transition: background 0.2s ease;
+}
+
+.supportCard:hover {
+  background: #76768042;
+}
+
+.duckImage {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: 36px;
+  top: 4px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.settingsImage {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  bottom: -10px;
+  right: -8px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ===== Bottom Row ===== */
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bottomCard {
+  border-radius: var(--border-radius-lg);
+  padding: 14px;
+  background: #1C1C1E;
+  text-align: left;
+  height: 88px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.bottomCard:hover {
+  background: #76768042;
+}
+
+.bottomCard:active {
+  transform: scale(0.97);
+  background: #76768042;
+}
+
+.bottomCardContent {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.bottomCardArrow {
+  position: absolute;
+  top: 10px;
+  right: 4px;
+}
+
+.bottomCardLabel {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.23px;
+}
+
+
+/* ===== Entrance Animations ===== */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Header buttons */
+.backBtn {
+  animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.editBtn {
+  animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* Avatar */
+.avatarWrapper {
+  animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.username {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.subtitle {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+/* Content cards — staggered cascade */
+.subscriptionCard {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.menuItem:nth-child(2) {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+.menuItem:nth-child(3) {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.49s both;
+}
+
+.supportCard {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+}
+
+.bottomRow {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.63s both;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 380px) {
+  .avatarRing {
+    width: 90px;
+    height: 90px;
+  }
+
+  .username span {
+    font-size: 20px;
+  }
+
+  .subscriptionTitle {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 430px) {
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+  }
+}
