@@ -4,21 +4,25 @@
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--bg-primary);
-  /* На iPhone: safe-area (~54px) + 38px = 92px. В браузере: fallback 54px + 38px = 92px */
-  padding-top: calc(env(safe-area-inset-top, 54px) + 38px);
-  padding-bottom: calc(24px + var(--safe-area-bottom));
+  /* Аватар на одной линии с кнопками: safe-area + 8px (как top у header) */
+  padding-top: calc(env(safe-area-inset-top, 54px) + 8px);
+  padding-bottom: calc(400px + var(--safe-area-bottom));
   position: relative;
 }
 
-/* ===== Header (sticky, liquid glass buttons) ===== */
+/* ===== Header (fixed, liquid glass buttons) ===== */
 .header {
-  position: sticky;
-  top: 8px;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 54px) + 8px);
+  left: 0;
+  right: 0;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
+  max-width: 430px;
+  margin: 0 auto;
 }
 
 /* fills/quaternary: #767680 26% + liquid glass */
@@ -117,8 +121,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Поднимаем вверх: аватар на одной линии с кнопками */
-  margin-top: -44px;
+  /* Header fixed → без offset, аватар на уровне кнопок */
+  margin-top: 0;
   padding: 0 16px 0;
 }
 
